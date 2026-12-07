@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U-WIN Duelist PDF</title>
+    <meta name="description"
+        content="U-WIN Beneficiary Due List Excel शीट से तुरंत UIP टीकाकरण A4 PDF रिपोर्ट, वैक्सीन लॉजिस्टिक्स और WhatsApp कॉलिंग सूची बनाएं।">
+    <meta name="keywords" content="U-WIN, Due List, Duelist, UIP, NHM, Vaccination Report, Immunization PDF, ASHA, ANM">
+    <meta name="author" content="Sudheer Singh">
+    <meta name="theme-color" content="#184c78">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="hi_IN">
+    <meta property="og:title" content="U-WIN Duelist PDF">
+    <meta property="og:description"
+        content="UIP ड्यूलिस्ट टीकाकरण रिपोर्ट — Excel अपलोड करके तुरंत A4 PDF और कॉलिंग सूची प्राप्त करें।">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="U-WIN Duelist PDF">
+    <meta name="twitter:description"
+        content="UIP ड्यूलिस्ट टीकाकरण रिपोर्ट — Excel अपलोड करके तुरंत A4 PDF और कॉलिंग सूची प्राप्त करें।">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell no-print">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-text">
+                    <h1>U-WIN Duelist PDF</h1>
+                    <p>UIP ड्यूलिस्ट टीकाकरण रिपोर्ट</p>
+                </div>
+            </div>
+            <button type="button" id="btn-demo" class="btn-chip" title="सैंपल डेटा के साथ टेस्ट करें">
+                Sample
+            </button>
+        </header>
+
+        <!-- Step 1: Upload & Settings Card (420px) -->
+        <section id="upload-panel" class="card main-card">
+            <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="U-WIN एक्सेल फ़ाइल अपलोड करें">
+                <input type="file" id="excel-input" accept=".xlsx,.xls" hidden>
+                <div class="drop-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <path d="M12 18v-6" />
+                        <path d="m9 15 3-3 3 3" />
+                    </svg>
+                </div>
+                <h2>U-WIN ड्यूलिस्ट शीट अपलोड करें</h2>
+                <p>फ़ाइल यहाँ ड्रॉप करें या नीचे क्लिक करें (<code>.xlsx</code>, <code>.xls</code>)</p>
+                <button type="button" id="btn-browse" class="btn btn-primary btn-full">फ़ाइल चुनें</button>
+            </div>
+
+            <div id="status-banner" class="status-banner hidden" role="alert"></div>
+        </section>
+
+        <!-- Step 2: Result & Export Card (420px) -->
+        <section id="result-controls" class="hidden">
+            <div class="card main-card">
+                <div class="result-top">
+                    <div class="result-title-wrap">
+                        <span class="pill-ok" id="file-badge">फ़ाइल लोड</span>
+                        <p id="file-meta-text" class="file-meta-text"></p>
+                    </div>
+                    <button type="button" id="btn-reset" class="btn-icon" title="नई फ़ाइल अपलोड करें"
+                        aria-label="नई फ़ाइल">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                            <path d="M3 3v5h5" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="mini-stats">
+                    <div class="mini-stat">
+                        <span class="mini-label">लाभार्थी</span>
+                        <strong id="stat-ben">0</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-label">कुल डोज़</span>
+                        <strong id="stat-doses">0</strong>
+                    </div>
+                    <div class="mini-stat mini-stat-warn">
+                        <span class="mini-label">ओवरड्यू</span>
+                        <strong id="stat-overdue">0</strong>
+                    </div>
+                </div>
+
+                <div class="pdf-actions">
+                    <button type="button" id="btn-print-pdf" class="btn btn-primary">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        PDF डाउनलोड
+                    </button>
+                    <button type="button" id="btn-preview-pdf" class="btn btn-soft">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        Preview
+                    </button>
+                </div>
+            </div>
+
+            <!-- Compact 420px Calling List -->
+            <div id="calling-tab" class="card calling-panel">
+                <div class="calling-header">कॉलिंग &amp; WhatsApp (<span id="calling-count">0</span>)</div>
+                <div class="calling-filters">
+                    <input type="search" id="calling-search" placeholder="नाम, मोबाइल या टीका खोजें...">
+                    <select id="priority-filter">
+                        <option value="ALL">सभी</option>
+                        <option value="P1">P1: गर्भवती</option>
+                        <option value="P2">P2: शिशु (&lt;1y)</option>
+                        <option value="P3">P3: बच्चे</option>
+                        <option value="P4">P4: ड्रॉपआउट</option>
+                    </select>
+                </div>
+                <div id="calling-list" class="calling-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Print-Only A4 Report Container (Hidden on Screen) -->
+    <div id="report-tab" class="print-only">
+        <div id="report-paper" class="report-paper"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
