@@ -757,6 +757,7 @@
                 b.name.toLowerCase().includes(query) ||
                 b.guardian.toLowerCase().includes(query) ||
                 b.mobile.toLowerCase().includes(query) ||
+                b.dob.toLowerCase().includes(query) ||
                 vacStr.includes(query)
             );
         });
@@ -788,7 +789,7 @@
             return `
             <div class="call-card">
                 <div class="call-card-top">
-                    <span class="call-name">#${b.sn} ${escapeHtml(b.name)}</span>
+                    <span class="call-name">#${b.sn} ${escapeHtml(b.name)}${b.dob ? ` <span class="call-dob">(${escapeHtml(b.dob)})</span>` : ""}</span>
                     <span class="prio-tag prio-${escapeHtml(b.priority)}">${escapeHtml(pBadgeMap[b.priority] || b.priority)}</span>
                 </div>
                 <div class="call-meta">
